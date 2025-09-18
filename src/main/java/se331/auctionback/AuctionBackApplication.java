@@ -12,12 +12,16 @@ public class AuctionBackApplication {
     @Bean
     public WebMvcConfigurer corsConfigurer() {
         return new WebMvcConfigurer() {
-            @Override public void addCorsMappings(CorsRegistry registry) {
+            @Override
+            public void addCorsMappings(CorsRegistry registry) {
                 registry.addMapping("/**")
-                        .allowedOrigins("http://localhost:5173")
+                        // dev: จะปลอดภัยกว่าให้เจาะจง 5174
+                        .allowedOrigins("http://localhost:5174")
                         .allowedMethods("GET","POST","PUT","DELETE","OPTIONS")
+                        .allowedHeaders("*")
                         .exposedHeaders("x-total-count");
             }
         };
     }
+
 }

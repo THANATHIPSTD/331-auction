@@ -1,6 +1,5 @@
 package se331.auctionback.controller;
 
-
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
@@ -34,8 +33,8 @@ public class AuctionItemController {
         } else if (description != null) {
             out = service.searchByDescription(description, PageRequest.of(page - 1, perPage));
         } else if (type != null) {
-            // ถ้าอยากให้ type อย่างเดียวทำงานด้วย OR description ว่างๆ
-            out = service.searchByDescriptionOrType("", type, PageRequest.of(page - 1, perPage));
+            // ✅ กรณีค้นหาเฉพาะ type ให้เรียกเมธอด type-only
+            out = service.searchByType(type, PageRequest.of(page - 1, perPage));
         } else {
             out = service.getItems(perPage, page);
         }
@@ -54,5 +53,17 @@ public class AuctionItemController {
     @PostMapping("/auctionitems")
     public ResponseEntity<?> addItem(@RequestBody AuctionItem item) {
         return ResponseEntity.ok(service.save(item));
+    }
+
+    // (จะเก็บ endpoint แยกไว้ก็ได้ ถ้าใช้อยู่ใน Postman)
+    @GetMapping("/auctionitems/under")
+    public ResponseEntity<?> getUnder(
+            @RequestParam double max,
+            @RequestParam(name = "_page", defaultValue = "1") int pageNum,
+            @RequestParam(name = "_limit", defaultValue = "5") int size) {
+        Page<AuctionItem> out = service.findSuccessfulBidLessThan(max, PageRequest.of(pageNum - 1, size));
+        return ResponseEntity.ok()
+                .header("x-total-count", String.valueOf(out.getTotalElements()))
+                .body(out.getContent());
     }
 }

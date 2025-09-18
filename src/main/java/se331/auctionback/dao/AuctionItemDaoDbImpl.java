@@ -40,13 +40,14 @@ public class AuctionItemDaoDbImpl implements AuctionItemDao {
 
     @Override
     public Page<AuctionItem> searchByDescriptionOrType(String description, String type, Pageable page) {
-        return auctionItemRepository.findByDescriptionContainingIgnoreCaseOrTypeIgnoreCase(description, type, page);
+        return null;
     }
 
     @Override
     public Page<AuctionItem> searchByDescriptionAndType(String description, String type, Pageable page) {
-        return auctionItemRepository.findByDescriptionContainingIgnoreCaseAndTypeIgnoreCase(description, type, page);
+        return null;
     }
+
 
     @Override
     public Page<AuctionItem> findSuccessfulBidLessThan(Double value, Pageable page) {
