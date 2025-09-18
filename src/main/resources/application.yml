@@ -1,0 +1,23 @@
+spring:
+  profiles:
+    active: db
+  application:
+    name: auction-backend
+
+  datasource:
+    url: jdbc:mysql://localhost:3307/auctiondb?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    username: root
+    password: password
+
+  jpa:
+    hibernate:
+      ddl-auto: create
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQLDialect
+        format_sql: true
+    show-sql: true
+
+server:
+  port: 8080
